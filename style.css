@@ -1,0 +1,105 @@
+:root {
+    --page-bg: #2d2d2d;        /* Gray Background */
+    --chat-bg: #000000;        /* Black Chat Window */
+    --accent: #3b82f6;         /* Blue for User/Button */
+    --bot-bubble: #1a1a1a;     /* Dark gray messages */
+    --text: #e5e7eb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { 
+    background-color: var(--page-bg); 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+/* 3D Window Effect */
+.chat-container { 
+    width: 90%; 
+    max-width: 400px; 
+    height: 80vh; 
+    background: var(--chat-bg); 
+    border-radius: 35px; 
+    display: flex; 
+    flex-direction: column;
+    /* This shadow makes the black box "pop" off the gray background */
+    box-shadow: 25px 25px 50px #151515, 
+                -10px -10px 30px #3f3f3f;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.chat-header { 
+    padding: 25px; 
+    text-align: center; 
+    color: var(--text);
+    background: #000;
+}
+
+.status-indicator {
+    width: 6px; height: 6px; background: #22c55e; border-radius: 50%;
+    margin: 8px auto; box-shadow: 0 0 10px #22c55e;
+}
+
+.chat-box { 
+    flex: 1; 
+    padding: 20px; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    background: var(--chat-bg);
+}
+
+/* Bot Messages - Carved Look */
+.bot { 
+    align-self: flex-start; 
+    background: var(--bot-bubble);
+    color: var(--text);
+    padding: 14px;
+    border-radius: 18px 18px 18px 5px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border: 1px solid #222;
+}
+
+/* User Messages - Glowing Pop */
+.user { 
+    align-self: flex-end; 
+    background: var(--accent);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 18px 18px 5px 18px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.input-area { 
+    padding: 20px; 
+    background: #000;
+    display: flex; 
+    gap: 12px;
+    border-top: 1px solid #1a1a1a;
+}
+
+input { 
+    flex: 1; 
+    padding: 14px 20px; 
+    border: 1px solid #333; 
+    border-radius: 25px; 
+    background: #0a0a0a;
+    color: white;
+    outline: none;
+}
+
+button { 
+    width: 48px; height: 48px; border-radius: 50%; border: none; 
+    background: var(--accent); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+}
+
+button:active { transform: scale(0.9); }
